@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="turboforge"
+version="0.1.0"
+displayName="TurboForge Native Engine"
+authors="chelokot"
+description='''Rust + Mixin high-performance server engine for Minecraft Forge 1.20.1.'''
+
+[[dependencies.turboforge]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="SERVER"
+
+[[dependencies.turboforge]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="SERVER"

@@ -1,0 +1,13 @@
+# Verified client-only / telemetry JARs shipped in Fear Nightfall v2 Server Pack
+# that have zero server gameplay effect and can be safely removed without breaking
+# unmodified Forge clients (verified by boot + FML3 displayTest check).
+fancymenu_forge_3.11.2_MC_1.20.1.jar
+ForgeConfigScreens-v8.0.2-1.20.1-Forge.jar
+PickUpNotifier-v8.0.0-1.20.1-Forge.jar
+packanalytics-2.0.1-1.20.1-forge.jar
+sound-physics-remastered-forge-1.20.1-1.4.10.jar
+ExtremeSoundMuffler-3.51-forge-1.20.1.jar
+EnchantmentDescriptions-Forge-1.20.1-17.1.21.jar
+Controlling-forge-1.20.1-12.0.2.jar
+melody_forge_1.0.3_MC_1.20.1-1.20.4.jar
+konkrete_forge_1.8.0_MC_1.20-1.20.1.jar

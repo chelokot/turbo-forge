@@ -1,0 +1,27 @@
+# TurboForge tuned GraalVM 21 flags for 4-core / 16 GB RAM hosts (e.g. Intel Core i5-6500T)
+-Xms2560M
+-Xmx4G
+# Security mitigation shipped in Fear Nightfall v2 for CVE-2026-114938
+-XX:-UseBASE64Intrinsics
+# Low-pause tuned G1GC for 4-core CPUs (prevents GC threads starving the game tick)
+-XX:+UseG1GC
+-XX:+ParallelRefProcEnabled
+-XX:MaxGCPauseMillis=35
+-XX:+UnlockExperimentalVMOptions
+-XX:+DisableExplicitGC
+-XX:+AlwaysPreTouch
+-XX:G1NewSizePercent=30
+-XX:G1MaxNewSizePercent=40
+-XX:G1HeapRegionSize=8M
+-XX:G1ReservePercent=15
+-XX:G1HeapWastePercent=5
+-XX:G1MixedGCCountTarget=4
+-XX:InitiatingHeapOccupancyPercent=20
+-XX:G1MixedGCLiveThresholdPercent=90
+-XX:G1RSetUpdatingPauseTimePercent=5
+-XX:SurvivorRatio=32
+-XX:+PerfDisableSharedMem
+-XX:MaxTenuringThreshold=1
+-XX:+UseStringDeduplication
+-XX:ParallelGCThreads=3
+-XX:ConcGCThreads=1

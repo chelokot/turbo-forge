@@ -1,0 +1,13 @@
+.bench/
+dist/
+target/
+build/
+.gradle/
+run/
+*.log
+*.hprof
+*.jfr
+__pycache__/
+*.pyc
+.DS_Store
+mod/src/main/resources/natives/

@@ -1,0 +1,42 @@
+{
+  "description": "Verified Modrinth server-side performance mods missing from Fear Nightfall: Remains of Chaos v2 (Forge 1.20.1)",
+  "mods": [
+    {
+      "slug": "chunky",
+      "version": "1.3.146",
+      "filename": "Chunky-1.3.146.jar",
+      "url": "https://cdn.modrinth.com/data/fALzjamp/versions/4FTDk9wv/Chunky-1.3.146.jar",
+      "purpose": "Pre-generates Overworld/Nether/End chunks offline to eliminate 45%+ live worldgen CPU spikes"
+    },
+    {
+      "slug": "noisiumed",
+      "version": "3.0.6",
+      "filename": "noisiumed-forge-3.0.6+mc1.20-1.20.1.jar",
+      "url": "https://cdn.modrinth.com/data/M8MasaZG/versions/LbWCNzST/noisiumed-forge-3.0.6%2Bmc1.20-1.20.1.jar",
+      "purpose": "Optimizes NoiseChunkGenerator palette writes (~25-30% faster chunk generation)"
+    },
+    {
+      "slug": "async-locator",
+      "version": "1.20-1.3.0",
+      "filename": "async-locator-forge-1.20-1.3.0.jar",
+      "url": "https://cdn.modrinth.com/data/rkN8aqci/versions/Eip0qUwF/async-locator-forge-1.20-1.3.0.jar",
+      "purpose": "Moves structure locate calls (NaturesCompass, explorer maps, Waybound) off the main server thread"
+    }
+  ],
+  "experimental_multithread_candidates": [
+    {
+      "slug": "c2mef",
+      "version": "0.2.0+alpha.12",
+      "filename": "c2meF-0.2.0+alpha.12-all.jar",
+      "url": "https://cdn.modrinth.com/data/yE4MbG65/versions/h9trYS7V/c2meF-0.2.0%2Balpha.12-all.jar",
+      "purpose": "Multithreaded chunk generation, I/O, and lighting across all 4 cores"
+    },
+    {
+      "slug": "he-harientity",
+      "version": "2.0.1",
+      "filename": "harimt-forge-1.20.1-2.0.1-all.jar",
+      "url": "https://cdn.modrinth.com/data/k2XSGtXz/versions/pad8Tukr/harimt-forge-1.20.1-2.0.1-all.jar",
+      "purpose": "Parallel entity ticking across CPU cores (A/B tested for full 247-mod stability)"
+    }
+  ]
+}

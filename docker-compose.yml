@@ -1,0 +1,25 @@
+services:
+  fear-nightfall-turbo:
+    image: ubuntu:24.04
+    container_name: fear-nightfall-v2-turbo
+    restart: unless-stopped
+    ports:
+      - "25565:25565/tcp"
+      - "24454:24454/udp"
+    volumes:
+      - ./server-data:/srv/server
+      - ./:/srv/turbo-forge:ro
+    working_dir: /srv/server
+    command: >
+      bash -lc "
+      apt-get update -qq && apt-get install -y -qq curl unzip python3 ca-certificates &&
+      if [ ! -x /srv/server/start.sh ]; then
+        /srv/turbo-forge/scripts/setup-fear-nightfall-v2.sh /srv/server;
+      fi &&
+      exec /srv/server/start.sh
+      "
+    deploy:
+      resources:
+        limits:
+          cpus: "4.0"
+          memory: 6G

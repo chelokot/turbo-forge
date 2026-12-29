@@ -1,0 +1,22 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.chelokot.turboforge.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "turboforge.refmap.json",
+  "mixins": [
+    "MixinMobAiThrottler",
+    "MixinEntityDistanceThrottle",
+    "MixinPushEntitiesThrottle",
+    "MixinLivingEventThrottle",
+    "MixinBlockEntityThrottle",
+    "MixinChunkTickThrottle",
+    "MixinFluidTickBudget",
+    "MixinNaturalSpawnerThrottle",
+    "MixinHopperSleep",
+    "MixinRustChunkCache"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

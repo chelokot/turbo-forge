@@ -1,0 +1,55 @@
+name: Build TurboForge
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-native:
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: linux-x86_64
+            artifact: target/release/libturbo_forge_native.so
+          - os: windows-latest
+            target: windows-x86_64
+            artifact: target/release/turbo_forge_native.dll
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test --release
+      - run: cargo build --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-${{ matrix.target }}
+          path: ${{ matrix.artifact }}
+
+  build-mod:
+    needs: build-native
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/download-artifact@v4
+        with:
+          name: native-linux-x86_64
+          path: mod/src/main/resources/natives/linux-x86_64
+      - uses: actions/download-artifact@v4
+        with:
+          name: native-windows-x86_64
+          path: mod/src/main/resources/natives/windows-x86_64
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.8'
+      - working-directory: mod
+        run: gradle build --no-daemon --console=plain
+      - uses: actions/upload-artifact@v4
+        with:
+          name: turbo-forge-jar
+          path: mod/build/libs/turbo-forge-*.jar

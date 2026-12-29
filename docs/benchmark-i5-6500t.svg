@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="440" viewBox="0 0 900 440">
+  <defs>
+    <style>
+      .bg { fill: #0d1117; }
+      .card { fill: #161b22; stroke: #30363d; stroke-width: 1; rx: 10; }
+      .title { fill: #f0f6fc; font: 700 20px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .sub { fill: #8b949e; font: 400 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .sec { fill: #c9d1d9; font: 600 14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .lbl { fill: #c9d1d9; font: 500 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .val { fill: #f0f6fc; font: 700 13px ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .muted { fill: #8b949e; font: 500 11px ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .red { fill: #f85149; }
+      .orange { fill: #d29922; }
+      .green { fill: #3fb950; }
+      .blue { fill: #58a6ff; }
+      .limit { stroke: #f85149; stroke-width: 1.5; stroke-dasharray: 5,4; opacity: 0.7; }
+    </style>
+  </defs>
+  <rect class="bg" width="900" height="440"/>
+  <rect class="card" x="16" y="16" width="868" height="408" rx="12"/>
+
+  <text class="title" x="36" y="52">Fear Nightfall: Remains of Chaos v2 — 7-Player Co-op on Intel Core i5-6500T</text>
+  <text class="sub" x="36" y="74">247 Forge/Fabric mods • 3 active dimensions (Overworld, Nether, End) • 879–1,310 entities • 50 ms = 20 TPS budget (lower is better)</text>
+
+  <!-- Section 1: Mean MSPT -->
+  <text class="sec" x="36" y="112">Mean MSPT (ms/tick)</text>
+  <line class="limit" x1="427" y1="120" x2="427" y2="232"/>
+  <text class="muted" x="432" y="132">50 ms (20 TPS limit)</text>
+
+  <!-- Bar 1: 125.87 ms -> scale: 1 ms = 3.6 px, start x=247 -->
+  <text class="lbl" x="36" y="152">Vanilla Out-of-Box</text>
+  <rect class="red" x="247" y="138" width="453" height="22" rx="4"/>
+  <text class="val" x="708" y="154">125.87 ms (7.94 TPS)</text>
+
+  <text class="lbl" x="36" y="186">Vanilla + Chunky Pregen</text>
+  <rect class="orange" x="247" y="172" width="148" height="22" rx="4"/>
+  <text class="val" x="403" y="188">41.09 ms (20.0 TPS, 14.4% lag)</text>
+
+  <text class="lbl" x="36" y="220">TurboForge v6 + Pregen</text>
+  <rect class="green" x="247" y="206" width="53" height="22" rx="4"/>
+  <text class="val" x="308" y="222">14.63 ms (20.0 TPS, 8.6x faster!)</text>
+
+  <!-- Section 2: p99 MSPT -->
+  <text class="sec" x="36" y="268">p99 Tail Latency (worst 1% of ticks — freeze spikes)</text>
+  <!-- scale: 1 ms = 1.15 px, start x=247 -->
+  <line class="limit" x1="305" y1="276" x2="305" y2="388"/>
+  <text class="muted" x="310" y="288">50 ms</text>
+
+  <text class="lbl" x="36" y="308">Vanilla Out-of-Box</text>
+  <rect class="red" x="247" y="294" width="472" height="22" rx="4"/>
+  <text class="val" x="727" y="310">410.2 ms</text>
+
+  <text class="lbl" x="36" y="342">Vanilla + Chunky Pregen</text>
+  <rect class="orange" x="247" y="328" width="104" height="22" rx="4"/>
+  <text class="val" x="359" y="344">90.2 ms</text>
+
+  <text class="lbl" x="36" y="376">TurboForge v6 + Pregen</text>
+  <rect class="green" x="247" y="362" width="36" height="22" rx="4"/>
+  <text class="val" x="291" y="378">30.9 ms (13.3x faster! Peak RSS: 5.4 GB → 3.57 GB)</text>
+
+  <text class="muted" x="36" y="410">Measured via TurboBench 7-player deterministic loopback harness + async-profiler 4.6 under systemd cgroup (4 cores, CPUQuota=200%, 10ms period)</text>
+</svg>
